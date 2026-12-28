@@ -1,0 +1,60 @@
+---
+layout: default
+---
+<div class="rahmen ueber">
+  <header class="ueber__kopf">
+    <img class="portrait" src="{{ '/assets/img/ben.jpg' | relative_url }}" alt="Porträt von Ben Modrzejewski" width="320" height="320">
+    <div>
+      <p class="marker">{{ page.vorspann }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="gross">{{ page.einleitung }}</p>
+    </div>
+  </header>
+
+  <div class="prosa">
+    {{ content }}
+  </div>
+
+  <section class="abschnitt" aria-labelledby="werdegang">
+    <h2 id="werdegang">Werdegang</h2>
+    {% include werdegang.html %}
+  </section>
+
+  <section class="abschnitt" aria-labelledby="qualifikationen">
+    <h2 id="qualifikationen">Qualifikationen</h2>
+    <ul class="nachweise">
+      {%- for q in site.data.qualifikationen %}
+      <li>
+        <strong>{{ q.titel }}</strong>
+        {%- if q.stelle or q.jahr %}
+        <span>{{ q.stelle }}{% if q.stelle and q.jahr %}, {% endif %}{{ q.jahr }}</span>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="koennen">
+    <h2 id="koennen">Was ich wie gut kann</h2>
+    <p class="leise">Selbst eingeschätzt, vier Punkte sind das Maximum.</p>
+    <div class="skills">
+      {%- for g in site.data.skills %}
+      <div>
+        <h3>{{ g.gruppe }}</h3>
+        <ul>
+          {%- for e in g.eintraege %}
+          <li>
+            <span>{{ e.name }}</span>
+            <span class="punkte" role="img" aria-label="{{ e.stufe }} von 4">
+              {%- for i in (1..4) -%}
+                <i{% if i <= e.stufe %} class="voll"{% endif %}></i>
+              {%- endfor -%}
+            </span>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+</div>

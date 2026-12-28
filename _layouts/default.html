@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+  {% include kopf.html %}
+
+  <main id="inhalt">
+    {{ content }}
+  </main>
+
+  {% include fuss.html %}
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

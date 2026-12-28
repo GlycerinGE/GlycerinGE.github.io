@@ -1,0 +1,28 @@
+# stufe: 1 = Grundkenntnisse, 2 = fortgeschritten, 3 = sehr gut, 4 = Experte
+# Das ist meine eigene Einschätzung, kein Zeugnis.
+
+- gruppe: Sprachen
+  eintraege:
+    - { name: PHP, stufe: 4 }
+    - { name: JavaScript und jQuery, stufe: 4 }
+    - { name: HTML und CSS, stufe: 4 }
+    - { name: SQL und MySQL, stufe: 3 }
+    - { name: Python, stufe: 2 }
+    - { name: "C# und C++", stufe: 2 }
+    - { name: PowerShell, stufe: 2 }
+
+- gruppe: Werkzeuge
+  eintraege:
+    - { name: Git, stufe: 3 }
+    - { name: Linux-Server, stufe: 3 }
+    - { name: WordPress, stufe: 3 }
+    - { name: Scrum und Kanban, stufe: 3 }
+    - { name: Magento und Shopware, stufe: 2 }
+
+- gruppe: Fachlich
+  eintraege:
+    - { name: "Datenschutz (DSGVO, BDSG)", stufe: 4 }
+    - { name: Präsentieren und Schulen, stufe: 4 }
+    - { name: IT-Projektmanagement, stufe: 3 }
+    - { name: Anforderungsmanagement, stufe: 3 }
+    - { name: Schulungskonzeption, stufe: 3 }

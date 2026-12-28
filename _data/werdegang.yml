@@ -1,0 +1,55 @@
+# Neueste Station zuerst.
+
+- von: "2024"
+  bis: heute
+  rolle: IT-Dozent
+  firma: dama.go GmbH
+  ort: Essen
+  text: >-
+    Unterricht für angehende Fachinformatiker: Programmierung, OOP, Python,
+    PHP, SQL, PowerShell, Datenbanken, Datenschutz und Projektmanagement.
+    Dazu die Vorbereitung auf die IHK-Abschlussprüfung und die Begleitung
+    interner Softwareprojekte.
+
+- von: "2020"
+  bis: "2023"
+  rolle: Application Manager und Data Protection Coordinator
+  firma: FitX
+  ort: Essen
+  text: >-
+    Unternehmenssoftware beschafft, eingerichtet und gewartet. Gleichzeitig
+    war ich die interne Anlaufstelle für Datenschutz: Berechtigungs- und
+    Löschkonzepte, Schulungen für Mitarbeitende, Dokumentation.
+
+- von: "2016"
+  bis: "2020"
+  rolle: Developer
+  firma: FitX
+  ort: Essen
+  text: >-
+    Den Anmeldeprozess für Mitglieder weiterentwickelt, eine mobile
+    Anmeldestation für Vorverkaufsaktionen gebaut und B2B-Verträge mit
+    dynamischen Benefits samt Gutschein- und Anzeigensystem umgesetzt.
+  technik: PHP, MySQL, jQuery, C++, Linux, Git
+
+- von: "2014"
+  bis: "2015"
+  rolle: Full-Stack Developer, später Head of Development
+  firma: SawatzkiMühlenbruch GmbH
+  ort: Essen
+  text: >-
+    Angefangen mit Webprojekten, einem CMS-Portal für Digital Signage und
+    einem Buchungssystem. Ab Dezember 2014 Teamleitung, Projektleitung und
+    Controlling, unter anderem für Produktsuch- und Immobilienterminals.
+  technik: PHP, MySQL, AngularJS, REST, WordPress
+
+- von: "2010"
+  bis: "2014"
+  rolle: Ausbildung, dann Full-Stack Developer
+  firma: wpt-online Domainmarketing UG
+  ort: Gelsenkirchen
+  text: >-
+    Webseiten, Shops, eine Branchenplattform und ein Ticketsystem, immer im
+    direkten Kontakt mit den Kunden. 2014 der Abschluss als Fachinformatiker
+    für Anwendungsentwicklung.
+  technik: PHP, MySQL, JavaScript, Magento, Shopware, SVN

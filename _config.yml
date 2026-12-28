@@ -1,0 +1,65 @@
+# ------------------------------------------------------------
+#  Grundeinstellungen der Seite
+#  Nach Änderungen an dieser Datei "jekyll serve" neu starten,
+#  sie wird nur beim Start gelesen.
+# ------------------------------------------------------------
+
+title: Ben Modrzejewski
+tagline: IT-Dozent, Entwickler und Datenschützer aus dem Ruhrgebiet
+description: >-
+  Ich unterrichte angehende Fachinformatiker in Essen, baue nebenbei
+  Webprojekte und kümmere mich um Datenschutz. Hier steht, was ich
+  mache und woran ich gerade sitze.
+author: Benjamin Modrzejewski
+email: info@glycerin-ge.de
+
+lang: de
+locale: de_DE
+timezone: Europe/Berlin
+
+# Bei einem Repo namens <benutzer>.github.io bleibt baseurl leer.
+# Liegt die Seite in einem Projekt-Repo, kommt hier "/reponame" hin.
+url: "https://glyceringe.github.io"
+baseurl: ""
+
+# Benutzer und Repo auf GitHub, für den Link "Quelltext dieser Seite" im Fuß
+repository: GlycerinGE/GlycerinGE.github.io
+
+permalink: pretty
+
+# Projekte sind eine eigene Sammlung: jede Markdown-Datei in _projekte
+# wird zu einer Seite unter /projekte/<dateiname>/
+collections:
+  projekte:
+    output: true
+    permalink: /projekte/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projekte
+    values:
+      layout: projekt
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: seite
+
+# Kein fertiges Theme. Ohne diese Zeile legt GitHub Pages das Standard-Theme
+# darunter und liefert dessen Stylesheet mit aus.
+theme: null
+
+sass:
+  sass_dir: _sass
+  style: compressed
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,16 @@
+# Hauptmenü. Die Farbe ist der schmale Streifen über dem Menüpunkt.
+- titel: Start
+  url: /
+  farbe: "#ed6a12"
+
+- titel: Projekte
+  url: /projekte/
+  farbe: "#34b0fa"
+
+- titel: Über mich
+  url: /ueber-mich/
+  farbe: "#dd9933"
+
+- titel: Kontakt
+  url: /kontakt/
+  farbe: "#2fa84a"

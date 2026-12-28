@@ -1,0 +1,74 @@
+---
+layout: default
+---
+<article class="rahmen projekt">
+  <p class="zurueck"><a href="{{ '/projekte/' | relative_url }}">&larr; Alle Projekte</a></p>
+
+  <header class="projekt__kopf">
+    <p class="etikett etikett--{{ page.art | slugify }}">{{ page.art }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="gross">{{ page.kurz }}</p>
+  </header>
+
+  <div class="projekt__raster">
+    <div>
+      {%- if page.bild %}
+      <figure class="projekt__bild">
+        <img src="{{ page.bild | relative_url }}" alt="{{ page.bild_alt | default: page.title }}" width="1200" height="750">
+      </figure>
+      {%- endif %}
+
+      <div class="prosa">
+        {{ content }}
+      </div>
+    </div>
+
+    <aside class="eckdaten" aria-label="Eckdaten">
+      <dl>
+        {%- if page.jahr %}
+        <dt>Zeitraum</dt>
+        <dd>{{ page.jahr }}</dd>
+        {%- endif %}
+        {%- if page.stand %}
+        <dt>Stand</dt>
+        <dd>{{ page.stand }}</dd>
+        {%- endif %}
+        {%- if page.technik %}
+        <dt>{{ page.technik_titel | default: 'Technik' }}</dt>
+        <dd>
+          <ul class="technik">
+            {%- for t in page.technik %}
+            <li>{{ t }}</li>
+            {%- endfor %}
+          </ul>
+        </dd>
+        {%- endif %}
+      </dl>
+      {%- if page.link %}
+      <a class="knopf" href="{{ page.link }}">{{ page.link_text | default: 'Ansehen' }}</a>
+      {%- endif %}
+    </aside>
+  </div>
+
+  {%- comment -%}
+    Vor und zurück blättern. Die Sammlung wird wie in der Übersicht nach "reihenfolge" sortiert,
+    dann suchen wir die Position der aktuellen Seite.
+  {%- endcomment -%}
+  {%- assign alle = site.projekte | sort: 'reihenfolge' -%}
+  {%- for p in alle -%}
+    {%- if p.url == page.url -%}
+      {%- assign davor = forloop.index0 | minus: 1 -%}
+      {%- assign danach = forloop.index0 | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor %}
+  <nav class="blaettern" aria-label="Weitere Projekte">
+    {%- if davor >= 0 %}
+    <a href="{{ alle[davor].url | relative_url }}"><span>Vorheriges Projekt</span>{{ alle[davor].title }}</a>
+    {%- else %}
+    <span></span>
+    {%- endif %}
+    {%- if danach < alle.size %}
+    <a class="blaettern__weiter" href="{{ alle[danach].url | relative_url }}"><span>Nächstes Projekt</span>{{ alle[danach].title }}</a>
+    {%- endif %}
+  </nav>
+</article>

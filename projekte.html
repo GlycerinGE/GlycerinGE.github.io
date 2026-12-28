@@ -1,0 +1,37 @@
+---
+layout: default
+title: Projekte
+permalink: /projekte/
+description: Plugins, Browserspiele, Webseiten und Unterrichtsprojekte von Ben Modrzejewski.
+---
+
+<div class="rahmen seite">
+  <header class="seite__kopf">
+    <p class="marker">Projekte</p>
+    <h1>Was ich gebaut habe</h1>
+    <p class="gross">
+      Eigene Software, zwei Webseiten und Formate aus dem Unterricht. Manches
+      läuft seit Jahren, manches war nach einem Wochenende fertig.
+    </p>
+  </header>
+
+  {%- comment -%}
+    Die Filterknöpfe entstehen aus den Projekten selbst: alle Werte von "art"
+    einsammeln, Doppelte entfernen, sortieren. Kommt eine neue Art dazu,
+    taucht der Knopf von allein auf.
+  {%- endcomment -%}
+  {%- assign arten = site.projekte | map: 'art' | uniq | sort %}
+  <div class="filter" role="group" aria-label="Projekte filtern">
+    <button type="button" class="aktiv" data-filter="alle" aria-pressed="true">Alle</button>
+    {%- for art in arten %}
+    <button type="button" data-filter="{{ art | slugify }}" aria-pressed="false">{{ art }}</button>
+    {%- endfor %}
+  </div>
+
+  <div class="karten">
+    {%- assign projekte = site.projekte | sort: 'reihenfolge' %}
+    {%- for p in projekte %}
+      {% include projekt-karte.html projekt=p %}
+    {%- endfor %}
+  </div>
+</div>

@@ -1,0 +1,115 @@
+---
+layout: default
+---
+
+<section class="buehne">
+  {% include leiterbahn.html %}
+
+  <div class="rahmen buehne__innen">
+    <div class="buehne__text">
+      <p class="marker">Essen, Ruhrgebiet</p>
+      <h1>Ich bringe Erwachsenen das <em>Programmieren</em> bei.</h1>
+      <p class="gross">
+        Ich bin Ben und arbeite als IT-Dozent. Tagsüber erkläre ich angehenden
+        Fachinformatikern, wie Software entsteht. Nach Feierabend baue ich
+        selbst welche: WordPress-Plugins, Browserspiele und Werkzeuge, die mir
+        gerade fehlen.
+      </p>
+      <p class="knoepfe">
+        <a class="knopf" href="{{ '/projekte/' | relative_url }}">Projekte ansehen</a>
+        <a class="knopf knopf--leise" href="{{ '/ueber-mich/' | relative_url }}">Mehr über mich</a>
+      </p>
+    </div>
+
+    <div class="steckbrief">
+      <img class="portrait" src="{{ '/assets/img/ben.jpg' | relative_url }}" alt="Porträt von Ben Modrzejewski" width="320" height="320">
+      <dl>
+        <dt>Beruf</dt>
+        <dd>IT-Dozent und Ausbilder</dd>
+        <dt>Gelernt</dt>
+        <dd>Fachinformatiker für Anwendungsentwicklung</dd>
+        <dt>Im Netz</dt>
+        <dd>Glycerin_GE</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="rahmen abschnitt" aria-labelledby="taetigkeiten">
+  <h2 id="taetigkeiten" class="abschnitt__titel">Womit ich meine Zeit verbringe</h2>
+
+  <div class="dreier">
+    <div>
+      <p class="nummer">01</p>
+      <h3>Unterrichten</h3>
+      <p>
+        Bei dama.go in Essen unterrichte ich Menschen, die per Umschulung
+        Fachinformatiker werden. Programmierung, Datenbanken, PowerShell,
+        Projektmanagement, und am Ende steht die IHK-Prüfung.
+      </p>
+    </div>
+    <div>
+      <p class="nummer">02</p>
+      <h3>Entwickeln</h3>
+      <p>
+        Seit 2010 schreibe ich Software, die meiste Zeit mit PHP, JavaScript
+        und SQL. Inzwischen baue ich vor allem eigene Sachen: Plugins für
+        meine Webseiten, Spiele für den Browser, Rechenhilfen für Aufbauspiele.
+      </p>
+    </div>
+    <div>
+      <p class="nummer">03</p>
+      <h3>Daten schützen</h3>
+      <p>
+        Ich bin Datenschutzbeauftragter und BSI-IT-Grundschutz-Praktiker.
+        Praktisch heißt das: Löschkonzepte schreiben, Schulungen halten und
+        erklären, warum die Teilnehmerliste nicht in die private Cloud gehört.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="rahmen abschnitt" aria-labelledby="auswahl">
+  <div class="abschnitt__kopf">
+    <h2 id="auswahl" class="abschnitt__titel">Drei Projekte zum Anfassen</h2>
+    <a class="pfeil" href="{{ '/projekte/' | relative_url }}">Alle Projekte</a>
+  </div>
+
+  {%- assign auswahl = site.projekte | where: 'startseite', true | sort: 'reihenfolge' %}
+  {%- for p in auswahl %}
+  <article class="vorschau">
+    <a class="vorschau__bild" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ p.bild | relative_url }}" alt="" width="1200" height="750" loading="lazy">
+    </a>
+    <div class="vorschau__text">
+      <p class="etikett etikett--{{ p.art | slugify }}">{{ p.art }}{% if p.jahr %} <span>{{ p.jahr }}</span>{% endif %}</p>
+      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+      <p>{{ p.kurz }}</p>
+      <ul class="technik">
+        {%- for t in p.technik limit: 4 %}
+        <li>{{ t }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </article>
+  {%- endfor %}
+</section>
+
+<section class="rahmen abschnitt" aria-labelledby="stationen">
+  <div class="abschnitt__kopf">
+    <h2 id="stationen" class="abschnitt__titel">Wo ich herkomme</h2>
+    <a class="pfeil" href="{{ '/ueber-mich/#werdegang' | relative_url }}">Ganzer Werdegang</a>
+  </div>
+
+  {% include werdegang.html kurz=true %}
+</section>
+
+<section class="rahmen abschnitt" aria-labelledby="kontakt">
+  <div class="kasten">
+    <h2 id="kontakt">Fragen, Ideen, Fehler gefunden?</h2>
+    <p class="gross">
+      Schreib mir an <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+      Ich lese alles, auch wenn die Antwort manchmal ein paar Tage braucht.
+    </p>
+  </div>
+</section>

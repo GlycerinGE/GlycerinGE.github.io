@@ -1,0 +1,387 @@
+// Bausteine, die auf mehreren Seiten vorkommen
+
+// ---------- Kleine Textbausteine ----------
+
+// Zeile über einer Überschrift, mit Punkt davor wie am Ende einer Leiterbahn
+.marker {
+  margin: 0 0 0.9rem;
+  color: var(--orange-hell);
+  font-family: var(--schrift-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.7rem;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 8px var(--orange);
+  }
+}
+
+.gross {
+  max-width: 40rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+// Art des Projekts. Jede Art hat ihre eigene Farbe.
+.etikett {
+  margin: 0 0 0.4rem;
+  color: var(--orange-hell);
+  font-family: var(--schrift-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  span {
+    margin-left: 0.6rem;
+    color: var(--text-leise);
+    font-weight: 400;
+  }
+
+  &--spiel { color: var(--gruen); }
+  &--plugin { color: var(--bernstein); }
+  &--werkzeug { color: var(--blau); }
+  &--unterricht { color: var(--pink); }
+}
+
+.technik {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--linie);
+    border-radius: 2px;
+    color: var(--text-leise);
+    font-family: var(--schrift-mono);
+    font-size: 0.75rem;
+  }
+}
+
+.pfeil {
+  color: var(--orange-hell);
+  font-family: var(--schrift-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+
+  &::after {
+    content: " \2192";
+  }
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+
+// ---------- Knöpfe ----------
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+
+.knopf {
+  display: inline-block;
+  padding: 0.75rem 1.3rem;
+  background: var(--orange);
+  border: 2px solid var(--orange);
+  border-radius: 3px;
+  color: var(--grund);
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+
+  &:hover {
+    background: var(--orange-hell);
+    border-color: var(--orange-hell);
+  }
+
+  &--leise {
+    background: none;
+    border-color: #5a5a5a;
+    color: var(--text);
+
+    &:hover {
+      background: none;
+      border-color: var(--orange);
+      color: var(--orange-hell);
+    }
+  }
+}
+
+// ---------- Abschnitte ----------
+
+.abschnitt {
+  padding-top: 5rem;
+
+  &__kopf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 2.25rem;
+
+    h2 {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Überschrift mit orangem Balken links, wie die Blocktitel auf glycerin-ge.de
+.abschnitt__titel,
+.abschnitt > h2 {
+  margin-bottom: 2.25rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--orange);
+}
+
+.abschnitt__kopf .abschnitt__titel {
+  margin-bottom: 0;
+}
+
+.kasten {
+  padding: 2.5rem;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-left: 4px solid var(--orange);
+  border-radius: 0 4px 4px 0;
+
+  .gross {
+    margin-bottom: 0;
+  }
+
+  a {
+    color: var(--orange-hell);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @include bis($klein) {
+    padding: 1.5rem;
+  }
+}
+
+// ---------- Projektkarte ----------
+
+.karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1.75rem;
+}
+
+.karte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: 4px;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: #666;
+  }
+
+  // Das Attribut "hidden" setzt der Filter in main.js
+  &[hidden] {
+    display: none;
+  }
+
+  &__bild {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #101010;
+    border-bottom: 1px solid var(--linie);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.3s;
+    }
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+
+  // Ersatz für Projekte ohne Bild: Kästchenpapier mit einem Kürzel
+  &__ersatz {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 1rem;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center;
+    color: var(--orange-hell);
+    font-family: var(--schrift-mono);
+    font-size: 1.25rem;
+    text-align: center;
+  }
+
+  &__text {
+    padding: 1.2rem 1.3rem 1.4rem;
+
+    h3 {
+      margin-bottom: 0.45rem;
+
+      a:hover {
+        color: var(--orange-hell);
+      }
+    }
+
+    p:last-child {
+      margin: 0;
+      color: var(--text-leise);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+  }
+}
+
+// ---------- Zeitleiste ----------
+
+.zeitleiste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.25rem 2rem;
+    padding: 1.15rem 0;
+    border-top: 1px solid var(--linie);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--linie);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0.6rem 0 0;
+    max-width: 42rem;
+  }
+
+  &__jahre {
+    margin: 0.15rem 0 0 !important;
+    color: var(--bernstein);
+    font-family: var(--schrift-mono);
+    font-size: 0.85rem;
+  }
+
+  &__firma {
+    margin-top: 0.15rem !important;
+    color: var(--text-leise);
+  }
+
+  &__technik {
+    color: var(--text-leise);
+    font-family: var(--schrift-mono);
+    font-size: 0.78rem;
+  }
+
+  @include bis($klein) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// ---------- Fließtext ----------
+
+.prosa {
+  max-width: 42rem;
+
+  h2 {
+    margin: 2.75rem 0 0.8rem;
+    font-size: 1.6rem;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  a {
+    color: var(--orange-hell);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1.1rem;
+    padding-left: 1.3rem;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+
+    &::marker {
+      color: var(--orange);
+    }
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    background: var(--flaeche-hell);
+    border-radius: 3px;
+    font-family: var(--schrift-mono);
+    font-size: 0.86em;
+  }
+
+  pre {
+    margin: 0 0 1.4rem;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    background: #0f0f0f;
+    border: 1px solid var(--linie);
+    border-radius: 4px;
+    line-height: 1.5;
+
+    code {
+      padding: 0;
+      background: none;
+      font-size: 0.82rem;
+    }
+  }
+}

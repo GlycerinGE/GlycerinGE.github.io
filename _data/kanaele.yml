@@ -1,0 +1,23 @@
+- name: GitHub
+  url: https://github.com/GlycerinGE
+  hinweis: Quelltext, auch der von dieser Seite
+
+- name: glycerin-ge.de
+  url: https://www.glycerin-ge.de/
+  hinweis: Mein Blog über Streaming-Technik
+
+- name: klartext-ki.de
+  url: https://klartext-ki.de/
+  hinweis: KI erklärt, ohne Fachchinesisch
+
+- name: Twitch
+  url: https://www.twitch.tv/glycerin_ge
+  hinweis: Dort streame ich als Glycerin_GE
+
+- name: YouTube
+  url: https://www.youtube.com/channel/UCKfTRrN0OnksfVjq87383rw
+  hinweis: Mitschnitte und Videos
+
+- name: Instagram
+  url: https://www.instagram.com/glycerin_ge/
+  hinweis: Mal mehr, mal weniger aktiv

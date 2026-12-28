@@ -1,0 +1,28 @@
+<header class="kopf">
+  <div class="rahmen kopf__innen">
+    <a class="marke" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/img/logo-glycerin-ge.webp' | relative_url }}" alt="" width="40" height="40">
+      <span>Ben Modrzejewski</span>
+    </a>
+
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue">
+      Menü
+    </button>
+
+    <nav class="menue" id="hauptmenue" aria-label="Hauptmenü">
+      <ul>
+        {%- for punkt in site.data.navigation -%}
+          {%- comment -%}
+            Der Menüpunkt "Projekte" soll auch auf den einzelnen Projektseiten markiert sein.
+          {%- endcomment -%}
+          {%- assign aktiv = false -%}
+          {%- if page.url == punkt.url -%}{%- assign aktiv = true -%}{%- endif -%}
+          {%- if punkt.url == '/projekte/' and page.collection == 'projekte' -%}{%- assign aktiv = true -%}{%- endif %}
+          <li style="--streifen: {{ punkt.farbe }}">
+            <a href="{{ punkt.url | relative_url }}"{% if aktiv %} aria-current="page"{% endif %}>{{ punkt.titel }}</a>
+          </li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

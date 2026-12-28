@@ -1,0 +1,595 @@
+// Was nur auf einzelnen Seiten vorkommt
+
+// ---------- Startseite: Bühne ----------
+
+.buehne {
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 0 5rem;
+  border-bottom: 1px solid var(--linie);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(237, 106, 18, 0.16), transparent 52%),
+    var(--grund);
+
+  &__innen {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  h1 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.5rem, 6.2vw, 4.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.01em;
+
+    // <em> steht hier für Betonung, soll aber nicht kursiv sein
+    em {
+      color: var(--orange);
+      font-style: normal;
+    }
+  }
+
+  @include bis($mittel) {
+    padding: 3.5rem 0;
+
+    // minmax(0, 1fr) statt 1fr: sonst drückt ein langes Wort die Spalte
+    // breiter als den Bildschirm
+    &__innen {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+  }
+}
+
+.leiterbahn {
+  position: absolute;
+  top: -1.5rem;
+  right: -3rem;
+  width: 46rem;
+  max-width: 78%;
+  color: var(--orange);
+  opacity: 0.42;
+  filter: drop-shadow(0 0 6px rgba(237, 106, 18, 0.8));
+  pointer-events: none;
+
+  @include bis($mittel) {
+    max-width: 120%;
+    opacity: 0.2;
+  }
+}
+
+.steckbrief {
+  position: relative;
+  padding: 1.1rem;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+
+  // oranger Winkel oben links
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-top: 3px solid var(--orange);
+    border-left: 3px solid var(--orange);
+  }
+
+  .portrait {
+    display: block;
+    width: 100%;
+  }
+
+  dl {
+    margin: 1.1rem 0 0;
+  }
+
+  dt {
+    color: var(--text-leise);
+    font-family: var(--schrift-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0 0 0.7rem;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    hyphens: auto;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  @include bis($mittel) {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+    max-width: 30rem;
+
+    dl {
+      margin: 0;
+    }
+  }
+}
+
+// ---------- Startseite: drei Spalten ----------
+
+.dreier {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  > div {
+    padding: 0 2rem;
+    border-left: 1px solid var(--linie);
+
+    &:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  p:last-child {
+    margin: 0;
+    color: var(--text-leise);
+  }
+
+  .nummer {
+    margin: 0 0 0.6rem;
+    color: var(--orange);
+    font-family: var(--schrift-mono);
+    font-size: 0.85rem;
+  }
+
+  @include bis($mittel) {
+    grid-template-columns: 1fr;
+
+    > div {
+      padding: 1.5rem 0;
+      border-left: 0;
+      border-top: 1px solid var(--linie);
+
+      &:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+    }
+  }
+}
+
+// ---------- Startseite: Projektvorschau ----------
+
+.vorschau {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 3.5rem;
+  margin-bottom: 4.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  // jedes zweite Projekt zeigt das Bild rechts
+  &:nth-of-type(even) {
+    grid-template-columns: 5fr 7fr;
+
+    .vorschau__bild {
+      order: 2;
+    }
+  }
+
+  &__bild {
+    position: relative;
+    display: block;
+
+    // versetzter Rahmen hinter dem Bild
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0.8rem -0.8rem -0.8rem 0.8rem;
+      border: 1px solid var(--linie);
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+
+    img {
+      position: relative;
+      display: block;
+      width: 100%;
+      border: 1px solid var(--linie);
+      border-radius: 4px;
+    }
+
+    &:hover::before {
+      border-color: var(--orange);
+    }
+  }
+
+  &__text {
+    h3 {
+      font-size: 1.9rem;
+
+      a:hover {
+        color: var(--orange-hell);
+      }
+    }
+
+    p {
+      color: var(--text-leise);
+    }
+  }
+
+  @include bis($mittel) {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem;
+    margin-bottom: 3.5rem;
+
+    .vorschau__bild {
+      order: 0 !important;
+      margin-right: 0.8rem;
+    }
+  }
+}
+
+// ---------- Einfache Seiten ----------
+
+.seite {
+  padding-top: 3.5rem;
+
+  &__kopf {
+    margin-bottom: 2.5rem;
+  }
+}
+
+// ---------- Projektübersicht: Filter ----------
+
+.filter {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+
+  // Ohne JavaScript wären die Knöpfe ohne Funktion, also zeigen wir sie nur mit
+  .js & {
+    display: flex;
+  }
+
+  button {
+    padding: 0.4rem 0.9rem;
+    background: none;
+    border: 1px solid var(--linie);
+    border-radius: 3px;
+    color: var(--text-leise);
+    font-family: var(--schrift-mono);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+
+    &:hover {
+      border-color: #777;
+      color: var(--text);
+    }
+
+    &.aktiv {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--grund);
+    }
+  }
+}
+
+// ---------- Projektseite ----------
+
+.projekt {
+  padding-top: 2.5rem;
+
+  &__kopf {
+    max-width: 46rem;
+    margin: 2rem 0 2.75rem;
+  }
+
+  &__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+    gap: 3.5rem;
+  }
+
+  &__bild {
+    margin: 0 0 2.25rem;
+
+    img {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--linie);
+      border-radius: 4px;
+    }
+  }
+
+  @include bis($mittel) {
+    &__raster {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    // Eckdaten auf kleinen Bildschirmen nach oben holen
+    .eckdaten {
+      position: static;
+      order: -1;
+    }
+  }
+}
+
+.zurueck {
+  margin: 0;
+  font-family: var(--schrift-mono);
+  font-size: 0.85rem;
+
+  a {
+    color: var(--text-leise);
+
+    &:hover {
+      color: var(--orange-hell);
+    }
+  }
+}
+
+.eckdaten {
+  position: sticky;
+  top: 5.5rem;
+  padding: 1.25rem;
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-top: 3px solid var(--orange);
+
+  dl {
+    margin: 0;
+  }
+
+  dt {
+    color: var(--text-leise);
+    font-family: var(--schrift-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0.25rem 0 1.1rem;
+    line-height: 1.4;
+  }
+
+  .knopf {
+    display: block;
+  }
+}
+
+.blaettern {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 4.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linie);
+
+  a {
+    font-family: var(--schrift-titel);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+
+    &:hover {
+      color: var(--orange-hell);
+    }
+  }
+
+  span {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--text-leise);
+    font-family: var(--schrift-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__weiter {
+    text-align: right;
+  }
+}
+
+// ---------- Über mich ----------
+
+.ueber {
+  padding-top: 3.5rem;
+
+  &__kopf {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    align-items: center;
+    gap: 2.75rem;
+    margin-bottom: 3.25rem;
+
+    .portrait {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--linie);
+      border-radius: 4px;
+    }
+
+    @include bis($klein) {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+
+      .portrait {
+        width: 9rem;
+      }
+    }
+  }
+}
+
+.nachweise {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--linie);
+  }
+
+  strong {
+    display: block;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  span {
+    color: var(--text-leise);
+    font-family: var(--schrift-mono);
+    font-size: 0.78rem;
+  }
+
+  @include bis($klein) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 3rem;
+  margin-top: 1.5rem;
+
+  h3 {
+    margin-bottom: 0.6rem;
+    color: var(--bernstein);
+    font-family: var(--schrift-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px dashed var(--linie);
+    font-size: 0.98rem;
+  }
+
+  @include bis($mittel) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// vier Punkte, gefüllt bis zur Stufe
+.punkte {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 4px;
+
+  i {
+    width: 9px;
+    height: 9px;
+    border: 1px solid #6a6a6a;
+    border-radius: 50%;
+  }
+
+  .voll {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+}
+
+// ---------- Kontakt ----------
+
+.mail {
+  margin-bottom: 2rem;
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.5rem, 5.5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+
+  a {
+    text-decoration-thickness: 2px !important;
+  }
+}
+
+.prosa .kanaele {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--linie);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--linie);
+  }
+
+  a {
+    color: var(--text);
+    font-family: var(--schrift-titel);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--orange-hell);
+    }
+  }
+
+  span {
+    color: var(--text-leise);
+    font-size: 0.92rem;
+  }
+}
+
+// ---------- 404 ----------
+
+.fehler {
+  padding-top: 5rem;
+
+  &__zahl {
+    margin: 0;
+    color: var(--orange);
+    font-family: var(--schrift-mono);
+    font-size: 5rem;
+    line-height: 1;
+  }
+}

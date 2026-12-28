@@ -1,0 +1,23 @@
+{%- comment -%}
+  Zeitleiste aus _data/werdegang.yml.
+  Mit anzahl=3 lässt sich die Liste kürzen, ohne Angabe kommen alle Stationen.
+{%- endcomment -%}
+{%- assign stationen = site.data.werdegang -%}
+{%- if include.anzahl -%}
+  {%- assign stationen = stationen | slice: 0, include.anzahl -%}
+{%- endif -%}
+<ol class="zeitleiste">
+  {%- for s in stationen %}
+  <li>
+    <p class="zeitleiste__jahre">{{ s.von }}{% if s.bis %} bis {{ s.bis }}{% endif %}</p>
+    <div>
+      <h3>{{ s.rolle }}</h3>
+      <p class="zeitleiste__firma">{{ s.firma }}, {{ s.ort }}</p>
+      {%- unless include.kurz %}
+      <p>{{ s.text }}</p>
+      {%- if s.technik %}<p class="zeitleiste__technik">{{ s.technik }}</p>{% endif %}
+      {%- endunless %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

@@ -1,0 +1,37 @@
+// Farben und Maße an einer Stelle.
+// Die Farbwelt ist von glycerin-ge.de übernommen: dunkler Grund, Orange als Akzent.
+
+:root {
+  --grund: #161616;
+  --flaeche: #1f1f1f;
+  --flaeche-hell: #2a2a2a;
+  --linie: #353535;
+
+  --text: #ece8e2;
+  --text-leise: #a9a39a;
+
+  --orange: #ed6a12;
+  --orange-hell: #ff8d42;
+  --bernstein: #dd9933;
+  --blau: #34b0fa;
+  --gruen: #2fa84a;
+  --pink: #e36bd9;
+
+  --schrift: "Open Sans", "Segoe UI", Arial, sans-serif;
+  --schrift-titel: "Titillium Web", "Segoe UI", Arial, sans-serif;
+  --schrift-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  --breite: 70rem;
+  --rand: 1.5rem;
+}
+
+// Haltepunkte
+$klein: 640px;
+$mittel: 900px;
+
+// Benutzung: @include bis($mittel) { ... }
+@mixin bis($punkt) {
+  @media (max-width: $punkt - 0.02px) {
+    @content;
+  }
+}

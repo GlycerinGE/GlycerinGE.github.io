@@ -12,6 +12,8 @@ technik:
   - Gutenberg-Blöcke
   - Elementor
   - Amazon Creators API
+bild: /assets/img/projekte/amzaffiliate.webp
+bild_alt: Schema des Plugins. Produktdaten laufen von der Amazon Creators API über den Zeitplan in eigene Tabellen und von dort in die Blöcke Einzelprodukt, Technische Daten und Fazit
 kuerzel: amzaffiliate/
 reihenfolge: 5
 ---

@@ -13,6 +13,8 @@ technik:
   - htm statt JSX
   - REST-Schnittstelle
   - nginx
+bild: /assets/img/projekte/praktikumsmanager.webp
+bild_alt: Dashboard des Praktikumsmanagers mit Kennzahlen, Bewerbungen der letzten sechs Monate und Praktikumsstatus
 kuerzel: PPM
 reihenfolge: 4
 ---
@@ -51,6 +53,7 @@ wann genug Angaben vorliegen, lässt sich einstellen.
 
 Das Dashboard zeigt auf einen Blick, wie viele Teilnehmende einen Platz
 haben, wie die Bewerbungen der letzten Monate gelaufen sind und wo es hakt.
+Die Zahlen im Bild oben stammen aus der Testphase.
 
 Dazu kommen 13 fertige Berichte, jeweils als CSV und zum Drucken. Zum
 Beispiel:
@@ -92,6 +95,3 @@ Die Oberfläche selbst ist eine einzige HTML-Datei. React 18 läuft als
 ES-Modul im Browser, und statt JSX benutze ich `htm`: Templates in Backticks,
 die ohne Übersetzungsschritt auskommen. Kein Bundler, kein `node_modules`.
 Eine Änderung ist eine geänderte Datei.
-
-Einen Bildschirmausschnitt gibt es hier bewusst nicht. Im System stehen
-echte Daten, und die gehören nicht auf eine öffentliche Seite.

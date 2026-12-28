@@ -12,6 +12,8 @@ technik:
   - Sprecherskript
   - Tonaufnahmen je Kapitel
   - Quiz und Nachweis
+bild: /assets/img/projekte/it-awareness.webp
+bild_alt: Beispiel einer Phishing-Mail mit vier markierten Warnzeichen. Absender, Zeitdruck, Drohung und Linkziel
 kuerzel: Art. 5 DSGVO
 reihenfolge: 9
 ---
